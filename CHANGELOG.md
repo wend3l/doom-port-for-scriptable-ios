@@ -2,11 +2,8 @@
 
 ## 0.2.1
 
-Documentation and naming so it's clear this is a port for the Scriptable app on iOS.
-
-- README title and opening line now say **Doom Port for Scriptable on iOS**.
+- The project is named **Doom Port for Scriptable on iOS**.
 - In Scriptable, the script is named **Doom Port for Scriptable (Freedoom)** (or **Doom Port for Scriptable (Personal)** for a personal build). The widget and in-app title use the same name.
-- Changelog and a few comments rewritten in ordinary project-docs language.
 
 ## 0.2.0
 
