@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Doom Port for Scriptable {{VERSION}}. Unofficial fan port: not affiliated with or
+     endorsed by id Software, ZeniMax Media or Bethesda. Engine: Chocolate Doom via
+     cloudflare/doom-wasm (GPL-2.0). Game data: {{WAD_LABEL}}. See LICENSE and NOTICE.md
+     in the source repository. Assembled by tools/build.py from src/. -->
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; media-src blob: data:; form-action 'none'; base-uri 'none'"><title>Doom Port for Scriptable</title>
+<style>
+{{STYLE}}
+</style></head>
+{{BODY}}
+<script>
+{{LAYOUT}}
+</script>
+<script id="pocket-native-state" type="application/json">null</script>
+<script>
+{{WATCHDOG}}
+</script>
+<script>/*! fflate v0.8.2 | MIT License | (c) 2023 Arjun Barrett | https://github.com/101arrowz/fflate */
+{{FFLATE}}
+</script>
+<script id="pocket-engine" type="text/plain">{{ENGINE_Z}}</script>
+<script id="pocket-wad" type="text/plain" data-format="{{WAD_FORMAT}}" data-label="{{WAD_LABEL}}">{{WAD_DATA}}</script>
+<script id="pocket-glue" type="text/plain">/* Emscripten runtime (MIT/UIUC, (c) Emscripten authors) generated for
+   Saketh-Chandra/doom-wasm-pwa (GPL-2.0). Unmodified from the upstream build. */
+{{GLUE}}
+</script>
+<script>
+{{APP}}
+</script>
+</body></html>

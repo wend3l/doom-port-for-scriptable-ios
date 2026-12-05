@@ -1,0 +1,66 @@
+<body><div id="fitProbe" aria-hidden="true"></div><div id="safeProbe" aria-hidden="true"></div><main class="machine dos-case direct-boot" id="machine" aria-label="DOS portrait skin">
+<img class="case-art" data-skin-art="pad" data-orient="portrait" alt="" src="{{SKIN_PAD_PORTRAIT}}"><img class="case-art" data-skin-art="pad" data-orient="landscape" alt="" src="{{SKIN_PAD_LANDSCAPE}}">
+<img class="case-art" data-skin-art="keyboard" data-orient="portrait" alt="" src="{{SKIN_KEYBOARD_PORTRAIT}}" hidden><img class="case-art" data-skin-art="keyboard" data-orient="landscape" alt="" src="{{SKIN_KEYBOARD_LANDSCAPE}}" hidden>
+<div class="case-name">SCRIPTABLE PORT</div>
+<div class="screen" style="left:7.466667%;top:11.206897%;width:85.333333%;height:29.556650%"><canvas id="canvas" width="640" height="480" tabindex="-1" aria-label="Game display"></canvas><div class="pp" id="pocketPanel" role="dialog" aria-modal="true" aria-labelledby="ppTitle" hidden>
+<div class="pp-head"><b id="ppTitle">OPTIONS</b><span id="ppSub"></span></div>
+<div class="pp-list" id="ppList"></div>
+<div class="pp-foot"><span id="ppToast" role="status"></span><button type="button" id="ppBack">RESUME</button></div>
+</div>
+<div class="boot boot-neutral" id="boot"><div class="boot-mark" aria-hidden="true"><i></i><i></i><i></i></div><div class="boot-title">SCRIPTABLE PORT</div><div class="boot-sub" id="bootLabel">{{WAD_LABEL}}</div><div class="boot-bar" aria-hidden="true"><i></i></div><div class="caption" id="status" role="status">Loading…</div><div class="boot-note">Unofficial fan port · not affiliated with id Software, ZeniMax or Bethesda</div></div></div>
+<div class="pad" id="pad" role="group" aria-label="Drag to move and turn" style="left:5.333333%;top:65.270936%;width:39.466667%;height:18.226601%"><b data-dir="up"></b><b data-dir="left"></b><b data-dir="right"></b><b data-dir="down"></b></div>
+<div class="skin-layout" data-layout="pad">
+<button type="button" class="skin-key" aria-label="Switch to DOS keyboard" style="left:74.666667%;top:47.413793%;width:20.266667%;height:3.694581%" data-key="useKeyboardSkin" data-skin-toggle="keyboard"></button>
+<button type="button" class="skin-key" aria-label="Fire or confirm" style="left:80.266667%;top:70.689655%;width:16.000000%;height:7.389163%" data-key="a" data-role="a"></button>
+<button type="button" class="skin-key" aria-label="Open or go back" style="left:66.933333%;top:76.847291%;width:16.000000%;height:7.389163%" data-key="b" data-role="b"></button>
+<button type="button" class="skin-key" aria-label="Toggle D-pad strafing" style="left:66.933333%;top:64.532020%;width:16.000000%;height:7.389163%" data-key="x" data-role="strafe" aria-pressed="false"></button>
+<button type="button" class="skin-key" aria-label="Toggle run" style="left:53.600000%;top:70.689655%;width:16.000000%;height:7.389163%" data-key="y" data-role="run" aria-pressed="false"></button>
+<button type="button" class="skin-key" aria-label="Strafe left" style="left:7.466667%;top:57.881773%;width:16.000000%;height:3.448276%" data-key="l1" data-role="sl"></button>
+<button type="button" class="skin-key" aria-label="Strafe left" style="left:24.000000%;top:57.881773%;width:16.000000%;height:3.448276%" data-key="l2" data-role="sl"></button>
+<button type="button" class="skin-key" aria-label="Previous weapon" style="left:6.400000%;top:86.699507%;width:13.333333%;height:3.448276%" data-key="l3" data-role="prev"></button>
+<button type="button" class="skin-key" aria-label="Strafe right" style="left:76.533333%;top:57.881773%;width:16.000000%;height:3.448276%" data-key="r1" data-role="sr"></button>
+<button type="button" class="skin-key" aria-label="Strafe right" style="left:60.000000%;top:57.881773%;width:16.000000%;height:3.448276%" data-key="r2" data-role="sr"></button>
+<button type="button" class="skin-key" aria-label="Next weapon" style="left:80.266667%;top:86.699507%;width:13.333333%;height:3.448276%" data-key="r3" data-role="next"></button>
+<button type="button" class="skin-key" aria-label="Open or close the game menu" style="left:59.200000%;top:94.088670%;width:6.400000%;height:2.955665%" data-key="start" data-role="menu"></button>
+<button type="button" class="skin-key" aria-label="Toggle automap" style="left:34.133333%;top:94.088670%;width:6.400000%;height:2.955665%" data-key="select" data-role="map"></button>
+<button type="button" class="skin-key" aria-label="Options and cheats" style="left:45.866667%;top:93.719212%;width:8.000000%;height:3.694581%" data-key="menu" data-role="options"></button>
+</div>
+<div class="skin-layout" data-layout="keyboard" hidden>
+<button type="button" class="skin-key" aria-label="Switch to DOS controller" style="left:76.000000%;top:47.783251%;width:17.600000%;height:2.955665%" data-key="useJoypadSkin" data-skin-toggle="pad"></button>
+<button type="button" class="skin-key" aria-label="Escape: menu" style="left:3.466667%;top:66.379310%;width:6.400000%;height:2.955665%" data-key="escape" data-role="menu"></button>
+<button type="button" class="skin-key" aria-label="F2: save" style="left:16.800000%;top:66.379310%;width:6.400000%;height:2.955665%" data-key="f2" data-role="save"></button>
+<button type="button" class="skin-key" aria-label="F3: load" style="left:23.466667%;top:66.379310%;width:6.400000%;height:2.955665%" data-key="f3" data-role="load"></button>
+<button type="button" class="skin-key" aria-label="F4: sound settings" style="left:30.133333%;top:66.379310%;width:6.400000%;height:2.955665%" data-key="f4" data-role="sound"></button>
+<button type="button" class="skin-key" aria-label="Weapon 1" style="left:10.133333%;top:69.458128%;width:6.400000%;height:2.955665%" data-key="1" data-role="weapon1"></button>
+<button type="button" class="skin-key" aria-label="Weapon 2" style="left:16.800000%;top:69.458128%;width:6.400000%;height:2.955665%" data-key="2" data-role="weapon2"></button>
+<button type="button" class="skin-key" aria-label="Weapon 3" style="left:23.466667%;top:69.458128%;width:6.400000%;height:2.955665%" data-key="3" data-role="weapon3"></button>
+<button type="button" class="skin-key" aria-label="Weapon 4" style="left:30.133333%;top:69.458128%;width:6.400000%;height:2.955665%" data-key="4" data-role="weapon4"></button>
+<button type="button" class="skin-key" aria-label="W: forward" style="left:16.800000%;top:72.536946%;width:6.400000%;height:2.955665%" data-key="w" data-role="up"></button>
+<button type="button" class="skin-key" aria-label="A: turn left" style="left:13.333333%;top:75.615764%;width:6.400000%;height:2.955665%" data-key="a" data-role="left"></button>
+<button type="button" class="skin-key" aria-label="S: backward" style="left:20.000000%;top:75.615764%;width:6.400000%;height:2.955665%" data-key="s" data-role="down"></button>
+<button type="button" class="skin-key" aria-label="D: turn right" style="left:26.666667%;top:75.615764%;width:6.400000%;height:2.955665%" data-key="d" data-role="right"></button>
+<button type="button" class="skin-key" aria-label="Enter: confirm or use" style="left:86.666667%;top:75.615764%;width:9.866667%;height:2.955665%" data-key="return" data-role="confirm"></button>
+<button type="button" class="skin-key" aria-label="Shift: hold to run" style="left:3.466667%;top:78.694581%;width:13.066667%;height:2.955665%" data-key="lshift" data-role="run-hold"></button>
+<button type="button" class="skin-key" aria-label="Z: hold to strafe" style="left:16.800000%;top:78.694581%;width:6.400000%;height:2.955665%" data-key="z" data-role="strafe-hold"></button>
+<button type="button" class="skin-key" aria-label="X: fire or confirm" style="left:23.466667%;top:78.694581%;width:6.400000%;height:2.955665%" data-key="x" data-role="a"></button>
+<button type="button" class="skin-key" aria-label="Right Ctrl: fire or confirm" style="left:90.133333%;top:78.694581%;width:6.400000%;height:2.955665%" data-key="rctrl" data-role="a"></button>
+<button type="button" class="skin-key" aria-label="Left Ctrl: fire or confirm" style="left:10.133333%;top:81.773399%;width:6.400000%;height:2.955665%" data-key="lctrl" data-role="a"></button>
+<button type="button" class="skin-key" aria-label="Alt: hold to strafe" style="left:23.466667%;top:81.773399%;width:6.400000%;height:2.955665%" data-key="lalt" data-role="strafe-hold"></button>
+<button type="button" class="skin-key" aria-label="Space: use or open" style="left:30.133333%;top:81.773399%;width:39.733333%;height:2.955665%" data-key="space" data-role="use"></button>
+<button type="button" class="skin-key" aria-label="Space: use or open" data-key="space" data-slot="2" data-role="use" data-land-only></button>
+<button type="button" class="skin-key" aria-label="Alt: hold to strafe" style="left:70.133333%;top:81.773399%;width:6.400000%;height:2.955665%" data-key="ralt" data-role="strafe-hold"></button>
+<button type="button" class="skin-key" aria-label="Arrow up" style="left:83.466667%;top:78.694581%;width:6.400000%;height:2.955665%" data-key="arrow-up" data-role="up"></button>
+<button type="button" class="skin-key" aria-label="Arrow down" style="left:83.466667%;top:81.773399%;width:6.400000%;height:2.955665%" data-key="arrow-down" data-role="down"></button>
+<button type="button" class="skin-key" aria-label="Arrow left" style="left:76.800000%;top:81.773399%;width:6.400000%;height:2.955665%" data-key="arrow-left" data-role="left"></button>
+<button type="button" class="skin-key" aria-label="Arrow right" style="left:90.133333%;top:81.773399%;width:6.400000%;height:2.955665%" data-key="arrow-right" data-role="right"></button>
+<button type="button" class="skin-key" aria-label="Weapon 5" style="left:36.800000%;top:69.458128%;width:6.400000%;height:2.955665%" data-key="5" data-role="weapon5"></button>
+<button type="button" class="skin-key" aria-label="Weapon 6" style="left:43.466667%;top:69.458128%;width:6.400000%;height:2.955665%" data-key="6" data-role="weapon6"></button>
+<button type="button" class="skin-key" aria-label="Weapon 7" style="left:50.133333%;top:69.458128%;width:6.400000%;height:2.955665%" data-key="7" data-role="weapon7"></button>
+<button type="button" class="skin-key" aria-label="Tab: automap" style="left:3.466667%;top:72.536946%;width:6.400000%;height:2.955665%" data-key="tab" data-role="map"></button>
+<button type="button" class="skin-key" aria-label="Q: previous weapon" style="left:10.133333%;top:72.536946%;width:6.400000%;height:2.955665%" data-key="q" data-role="prev"></button>
+<button type="button" class="skin-key" aria-label="E: next weapon" style="left:23.466667%;top:72.536946%;width:6.400000%;height:2.955665%" data-key="e" data-role="next"></button>
+<button type="button" class="skin-key" aria-label="Backspace: back" style="left:90.133333%;top:66.379310%;width:6.400000%;height:6.034483%" data-key="backspace" data-role="cancel"></button>
+<button type="button" class="skin-key" aria-label="Options and cheats" style="left:3.466667%;top:81.773399%;width:6.400000%;height:2.955665%" data-key="menu" data-role="options"></button>
+</div>
+<div class="case-status" id="legend">LOADING…</div>
+</main>

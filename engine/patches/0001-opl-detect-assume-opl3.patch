@@ -1,0 +1,31 @@
+Engine patch applied to the upstream doom-wasm-pwa build used by this project.
+
+The shipped engine/doom.wasm is the upstream GitHub Actions build of
+Saketh-Chandra/doom-wasm-pwa (branch multi_select_doom, commit
+d4022a289e665becdd7c2fa3a1d79a5b257ace6b, deployed to gh-pages in commit
+5b1e1fe7385b6f0b19d60dece6adbf88f6842e20 as src/websockets-doom.wasm) with
+exactly two changes, both reproduced by tools/derive_engine.py:
+
+  1. All custom sections (name, sourceMappingURL, DWARF .debug_*) removed.
+  2. The body of OPL_Detect() replaced so it always reports an OPL3 chip,
+     skipping the timer-based detection loop. That probe waits on timer
+     callbacks that do not run inside a single-threaded WebView. The
+     C-level equivalent is this patch (against commit d4022a2):
+
+diff --git a/opl/opl.c b/opl/opl.c
+index a1aa1d9..2da9be0 100644
+--- a/opl/opl.c
++++ b/opl/opl.c
+@@ -285,6 +285,12 @@ opl_init_result_t OPL_Detect(void)
+     int result1, result2;
+     int i;
+ 
++    // Doom Port for Scriptable: the OPL emulator in this build is always
++    // present and OPL3-capable. The timer-based probe below waits for timer
++    // callbacks that cannot run inside a single-threaded WebView, so report
++    // OPL3 directly. (Equivalent to the binary patch in tools/derive_engine.py.)
++    return OPL_INIT_OPL3;
++
+     // Reset both timers:
+     OPL_WriteRegister(OPL_REG_TIMER_CTRL, 0x60);
+ 

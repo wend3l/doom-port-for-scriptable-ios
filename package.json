@@ -1,0 +1,15 @@
+{
+  "name": "doom-port-for-scriptable-ios",
+  "version": "0.2.1",
+  "private": true,
+  "description": "Unofficial Chocolate Doom (WebAssembly) port for the Scriptable app on iOS, bundled with Freedoom.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "verify": "python3 tools/verify.py release/doom-port-for-scriptable-ios.scriptable",
+    "smoke": "node tools/smoke_test.js release/doom-port-for-scriptable-ios.page.html docs/previews"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

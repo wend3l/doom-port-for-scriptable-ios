@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.wasm binary
+*.wad binary
+*.tar.gz binary
+*.png binary
+*.scriptable -diff linguist-generated
+src/vendor/** linguist-vendored

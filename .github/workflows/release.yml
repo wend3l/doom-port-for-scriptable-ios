@@ -1,0 +1,27 @@
+name: Build release asset
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Check engine pin
+        run: sha256sum -c engine/SHA256SUMS
+      - name: Build the Scriptable file
+        run: python3 tools/build.py
+      - name: Verify the build
+        run: python3 tools/verify.py release/doom-port-for-scriptable-ios.scriptable
+      - name: Attach to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/doom-port-for-scriptable-ios.scriptable
+            release/doom-port-for-scriptable-ios.scriptable.sha256

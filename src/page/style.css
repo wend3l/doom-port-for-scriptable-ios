@@ -1,0 +1,160 @@
+:root{color-scheme:light;--cream:#ded3b6;--ink:#352e26;--dark:#272521;--led:#9de2a0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+body{font:600 13px ui-monospace,Menlo,monospace;background:#b1a58d;color:var(--ink);display:grid;place-items:center;touch-action:none}
+.machine{height:100%;height:100dvh;max-height:100%;width:min(100%,510px);padding: max(8px,env(safe-area-inset-top)) 12px max(9px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center;gap:clamp(7px,1.4vh,16px);background:linear-gradient(115deg,#f1e8ce,#dfd3b6 55%,#cbbb99);box-shadow:0 0 50px #463d32}
+.head,.plate,.triplet,.footer{display:flex;align-items:center;justify-content:space-between}
+.head{padding:0 4px;letter-spacing:.12em;font-size:10px}
+.head b{font-size:15px;letter-spacing:.14em}.dot{display:inline-block;background:#557959;width:8px;height:8px;border-radius:50%;margin-right:5px;box-shadow:0 0 4px #49915d}.ready .dot{background:#529863;box-shadow:0 0 6px #4b9d60}
+.monitor{padding:8px 8px 5px;border-radius:12px;background:#34302a;box-shadow:inset 0 1px 3px #12100b,0 1px 0 #fff2cf;border:2px solid #9d9278}
+.screen{position:relative;background:#170e0b;aspect-ratio:4/3;overflow:hidden;border-radius:5px;box-shadow:0 0 0 2px #100e0c}
+canvas{display:block;width:100%!important;height:100%!important;image-rendering:pixelated;outline:none}
+.plate{color:#ddcea5;font-size:8px;letter-spacing:.12em;padding:6px 3px 1px}
+.vents{width:58px;height:5px;background:repeating-linear-gradient(90deg,#17140f 0 5px,transparent 5px 8px)}
+.boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:10px;gap:7px;color:#fff1cd;background:radial-gradient(ellipse at 50% 20%,#582418 0,#211109 60%,#110e0a 100%);border:1px solid #78452f}
+.boot[hidden]{display:none}.boot .logo{max-width:62%;width:auto;height:clamp(42px,9vh,82px);object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 4px 0 #160c07)}
+.kicker{font-size:8px;letter-spacing:.21em;color:#fbc286}.caption{font-size:9px;line-height:1.35;min-height:12px;max-width:98%;color:#ebd8aa}
+button,.import{font:inherit;color:inherit;touch-action:none;cursor:pointer}
+.power{border:1px solid #e5ba79;background:#a33c28;color:#fff6dd;border-radius:3px;padding:8px 20px;font-size:11px;letter-spacing:.09em;box-shadow:0 3px #4d2013}
+.power:disabled{opacity:.55;cursor:default}.import{font-size:9px;line-height:1.3;padding:4px;border:0;background:none;color:#efc384}.import input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.triplet{gap:7px}.triplet button,.footer button{flex:1;height:36px;min-width:0}
+.key{border:1px solid #9f9073;border-radius:6px;background:linear-gradient(#f6ecd1,#ded2b2);box-shadow:0 3px #96846b,inset 0 1px #fff7e1;letter-spacing:.04em;font-size:10px}
+.key:active,.key.on{transform:translateY(2px);box-shadow:0 1px #8d775c;background:#cbbd9d}
+.deck{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:1px 4px}
+.pad{position:relative;width:clamp(120px,39vw,179px);aspect-ratio:1;flex:none;touch-action:none;border-radius:50%;background:#b7aa90;box-shadow:inset 1px 1px 4px #8b7d66,0 1px #eee0c0}
+.pad i{position:absolute;inset:6%;background:linear-gradient(#514c43,#24221d);clip-path:polygon(34% 0,66% 0,66% 34%,100% 34%,100% 66%,66% 66%,66% 100%,34% 100%,34% 66%,0 66%,0 34%,34% 34%);pointer-events:none;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;color:#eddfbc;font-style:normal;font-size:15px}
+.pad span:nth-child(1){grid-area:1/2}.pad span:nth-child(2){grid-area:2/1}.pad span:nth-child(3){grid-area:2/3}.pad span:nth-child(4){grid-area:3/2}.pad span.active{color:#ff8a60}.pad em{grid-area:2/2;width:78%;height:78%;border-radius:50%;border:1px solid #655f54;background:#37342d}
+.actions{display:flex;gap:clamp(7px,2vw,14px);align-items:center}.action{width:clamp(48px,15vw,66px);aspect-ratio:1;border-radius:50%;font-size:19px;color:#fff0d7;background:linear-gradient(#a94b38,#732317);border-color:#6c3828;box-shadow:0 4px #5d3025,inset 0 1px #d37958}
+.action.b{margin-top:32px;color:#fcf0ce;background:linear-gradient(#655b48,#423a2e);border-color:#5d5040;box-shadow:0 4px #50412f,inset 0 1px #92846b}
+.action small{display:block;font-size:8px;letter-spacing:.06em}.action.on{background:#532e24;color:#f2d0ad}
+.footer{gap:7px}.footer button{height:33px}.label{text-align:center;font-size:9px;line-height:1.35;letter-spacing:.05em;color:#514633;padding:2px 0}
+@media(max-height:680px){.machine{gap:6px}.triplet button,.footer button{height:29px}.pad{width:clamp(102px,32vw,145px)}.label{font-size:8px}.head b{font-size:13px}.monitor{padding:6px 6px 4px}}
+@media(max-height:555px){.machine{max-width:330px}.screen{aspect-ratio:15/10}.pad{width:96px}.action{width:47px}.label{display:none}}
+html,body{background:#20201b}
+.machine.dos-case{display:block;position:relative;isolation:isolate;width:min(100%,calc((100dvh - 8px) * 375 / 812));height:auto;max-height:none;aspect-ratio:375/812;padding:0;gap:0;background:#25241f;box-shadow:none}
+.case-art{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.case-name{position:absolute;left:8%;right:8%;top:3.45%;font:800 clamp(8px,2.9vw,13px) ui-monospace,Menlo,monospace;text-align:center;letter-spacing:.15em;color:#423a2d;pointer-events:none}
+.machine.dos-case .screen{position:absolute;aspect-ratio:auto;border-radius:2px;box-shadow:none;z-index:1}
+.machine.dos-case .boot{gap:6px;padding:5px}.machine.dos-case .boot .logo{height:clamp(33px,8vh,70px)}
+.machine.dos-case .pad{position:absolute;border-radius:14%;background:transparent;box-shadow:none;z-index:2;touch-action:none}
+.machine.dos-case .pad i{display:none}
+.skin-key{touch-action:none;position:absolute;display:block;z-index:2;appearance:none;background:transparent;border:0;border-radius:12px;padding:0;box-shadow:none}
+.machine.dos-case .skin-key,.machine.dos-case .pad{outline:none;box-shadow:none;background:transparent;-webkit-tap-highlight-color:transparent}
+.machine.dos-case .skin-key:focus,.machine.dos-case .skin-key:focus-visible,.machine.dos-case .skin-key:active,.machine.dos-case .skin-key:hover,.machine.dos-case .skin-key.on,.machine.dos-case .pad:focus,.machine.dos-case .pad:active{outline:none;background:transparent;box-shadow:none}
+.case-status{position:absolute;top:43.25%;left:4%;right:4%;text-align:center;pointer-events:none;color:#433d31;font-size:clamp(6px,2.1vw,9px);letter-spacing:.05em;line-height:1.2}
+
+.skin-layout{display:contents}
+.machine.dos-case [hidden]{display:none!important}
+
+/* Mask the case art only, so the touch positions do not move. */
+html:has(.dos-case),body:has(.dos-case){background:#181916}
+body:has(.dos-case){
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px);
+  --safe-left:env(safe-area-inset-left,0px);--safe-right:env(safe-area-inset-right,0px);
+  padding:var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+  min-height:100dvh;
+}
+.machine.dos-case{
+  width:min(100%,calc((100dvh - var(--safe-top,0px) - var(--safe-bottom,0px)) * 375 / 812));
+  background:transparent;
+}
+.machine.dos-case .case-art{
+  clip-path:polygon(14% 0,86% 0,91% .5%,94% 1.3%,96.5% 2.6%,98% 3.7%,99.35% 5%,100% 6.4%,100% 92%,99.1% 95.2%,97.85% 96.55%,95.55% 97.85%,93.9% 98.55%,91.6% 99.2%,89.1% 99.65%,86% 100%,14% 100%,10.9% 99.65%,8.4% 99.2%,6.1% 98.55%,4.45% 97.85%,2.15% 96.55%,.9% 95.2%,0 92%,0 6.4%,.65% 5%,2% 3.7%,3.5% 2.6%,6% 1.3%,9% .5%);
+}
+.machine.dos-case .screen{background:#171816;border-radius:3px;box-shadow:0 0 0 .5px #20211d}
+
+
+/* Pocket auto-fit: the case is one fixed layer, scaled uniformly by script to fit
+   the web view (centred, never stretched, never scrollable, never zoomable).
+   fit() keeps controls inside the safe-area insets; in portrait the blank top cap may sit behind the island. */
+#fitProbe{position:fixed;inset:0;visibility:hidden;pointer-events:none}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,html:has(.dos-case),body,body:has(.dos-case){background:#000}
+body,body:has(.dos-case){position:fixed;inset:0;padding:0;margin:0;min-height:0;display:block;overflow:hidden;overscroll-behavior:none;touch-action:none}
+.machine.dos-case{position:fixed;margin:0;max-width:none;max-height:none}
+.machine.dos-case .case-art{clip-path:none}
+#machine[data-orient=portrait] .case-art[data-orient=landscape],
+#machine[data-orient=landscape] .case-art[data-orient=portrait],
+#machine:not([data-orient=landscape]) [data-land-only]{display:none!important}
+#machine[data-orient=landscape] .case-name{display:none}
+#machine[data-orient=landscape] .case-status{top:77.6%;left:29.06%;right:29.06%}
+
+/* Pocket Options + Cheats panel, drawn on the console's own screen. */
+.pp{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:3px;padding:5px 6px 6px;background:linear-gradient(#3b0c07f4,#1c0604f7);color:#f3d9a8;font:700 11px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.03em;touch-action:manipulation}
+.pp[hidden]{display:none!important}
+.pp-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-bottom:1px solid #8a3a24;padding:0 1px 3px}
+.pp-head b{font-size:13px;color:#ffb347;letter-spacing:.14em;white-space:nowrap}
+.pp-head span{font-size:8px;color:#e0aa7c;text-align:right;line-height:1.15}
+.pp-list{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;align-content:start;padding:1px}
+.pp-sec{grid-column:1/-1;font-size:8px;color:#e8a660;padding:4px 2px 1px;letter-spacing:.12em}
+.pp-item{grid-column:1/-1;appearance:none;display:flex;justify-content:space-between;align-items:center;gap:6px;min-height:22px;margin:0;padding:2px 6px;border:1px solid #7a2a1a;border-radius:2px;background:#4a1209;color:inherit;font:inherit;text-align:left;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.pp-item span{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pp-item small{color:#c98b5c;font-size:8px;letter-spacing:.06em}
+.pp-item i{font-style:normal;font-size:9px;color:#a39079;white-space:nowrap}
+.pp-item i.on{color:#86f27f}
+.pp-item.cell{grid-column:auto;justify-content:center;padding:2px 0;min-height:24px;font-size:10px}
+.pp-item.wide{grid-column:span 3;justify-content:center;padding:2px 0;font-size:9px}
+.pp-item.cur{border-color:#e7c36a;color:#ffe7a8}
+.pp-item[data-sel=true]{border-color:#ffb347;background:#7a1e10;box-shadow:inset 3px 0 0 #ffb347}
+.pp-item.cell[data-sel=true],.pp-item.wide[data-sel=true]{box-shadow:inset 0 -3px 0 #ffb347}
+.pp-item:disabled{opacity:.4}
+.pp-foot{display:flex;gap:6px;align-items:center;padding-top:1px}
+.pp-foot span{flex:1;font-size:8px;color:#9fe39a;min-height:10px;letter-spacing:.05em}
+#ppBack{appearance:none;min-height:21px;padding:2px 12px;border:1px solid #a4493c;border-radius:2px;background:#5a1a10;color:#f8e3c7;font:inherit;font-size:10px;letter-spacing:.1em;touch-action:manipulation}
+
+/* ---- Graphite Signal skin (original, CC0) ------------------------------ */
+html,body,html:has(.dos-case),body:has(.dos-case){background:#0b0c0e}
+#safeProbe{position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.case-name{color:#7d848f;letter-spacing:.32em;font-size:clamp(7px,2.2vw,10px);top:4.1%}
+.case-status{color:#9aa1ab}
+.machine.dos-case .screen{background:#08090b}
+
+/* Visible pressed / toggled states. The art is static, so feedback is drawn
+   on the transparent hit areas that sit exactly over each control. */
+.machine.dos-case .skin-key{transition:background-color .06s,box-shadow .06s}
+.machine.dos-case .skin-key:active,.machine.dos-case .skin-key.on{background:rgba(255,122,26,.28);box-shadow:inset 0 0 0 2px rgba(255,160,90,.95),0 0 10px rgba(255,122,26,.45)}
+.machine.dos-case .skin-key[aria-pressed="true"]{background:rgba(46,196,182,.22);box-shadow:inset 0 0 0 2px rgba(46,196,182,.95),0 0 12px rgba(46,196,182,.55)}
+.machine.dos-case [data-layout="pad"] .skin-key[data-key="a"],.machine.dos-case [data-layout="pad"] .skin-key[data-key="b"],
+.machine.dos-case [data-layout="pad"] .skin-key[data-key="x"],.machine.dos-case [data-layout="pad"] .skin-key[data-key="y"],
+.machine.dos-case [data-layout="pad"] .skin-key[data-key="start"],.machine.dos-case [data-layout="pad"] .skin-key[data-key="select"],
+.machine.dos-case [data-layout="pad"] .skin-key[data-key="menu"]{border-radius:50%}
+.machine.dos-case [data-layout="pad"] .skin-key[data-key^="l"],.machine.dos-case [data-layout="pad"] .skin-key[data-key^="r"],
+.machine.dos-case .skin-key[data-skin-toggle]{border-radius:999px}
+.machine.dos-case [data-layout="keyboard"] .skin-key{border-radius:4px}
+/* Bigger touch areas for the small pad-layout buttons without moving the art. */
+.machine.dos-case [data-layout="pad"] .skin-key::after{content:"";position:absolute;inset:-6px -1px}
+.machine.dos-case [data-layout="pad"] .skin-key[data-key="start"]::after,
+.machine.dos-case [data-layout="pad"] .skin-key[data-key="select"]::after,
+.machine.dos-case [data-layout="pad"] .skin-key[data-key="menu"]::after{inset:-10px -8px}
+.machine.dos-case .skin-key[data-skin-toggle]::after{content:"";position:absolute;inset:-6px -2px}
+/* D-pad direction lights */
+.machine.dos-case .pad b{position:absolute;width:30%;height:30%;border-radius:6px;pointer-events:none;transition:background-color .06s}
+.machine.dos-case .pad b[data-dir=up]{left:35%;top:6%}.machine.dos-case .pad b[data-dir=down]{left:35%;bottom:6%}
+.machine.dos-case .pad b[data-dir=left]{left:6%;top:35%}.machine.dos-case .pad b[data-dir=right]{right:6%;top:35%}
+.machine.dos-case .pad b.active{background:rgba(255,122,26,.35);box-shadow:inset 0 0 0 2px rgba(255,160,90,.9)}
+
+/* ---- Neutral boot screen (no third-party art) --------------------------- */
+.boot.boot-neutral{gap:5px;padding:6px;border:0;background:radial-gradient(ellipse at 50% 35%,#1f242b 0,#0c0e11 70%);color:#e6e8ec;font-family:ui-monospace,Menlo,monospace}
+.boot-mark{display:flex;gap:4px;margin-bottom:2px}.boot-mark i{width:9px;height:9px;border-radius:2px;background:#ff7a1a}
+.boot-mark i:nth-child(2){background:#2ec4b6}.boot-mark i:nth-child(3){background:#ffc145}
+.boot-title{font-size:clamp(11px,3.6vw,16px);letter-spacing:.3em;font-weight:800}
+.boot-sub{font-size:clamp(7px,2.3vw,10px);letter-spacing:.18em;color:#2ec4b6}
+.boot-bar{width:58%;height:4px;border-radius:2px;background:#22272e;overflow:hidden;margin-top:4px}
+.boot-bar i{display:block;width:35%;height:100%;background:#ff7a1a;border-radius:2px;animation:bootbar 1.1s ease-in-out infinite alternate}
+@keyframes bootbar{from{transform:translateX(-10%)}to{transform:translateX(200%)}}
+.boot.boot-neutral .caption{position:static;width:auto;height:auto;clip-path:none;overflow:visible;font-size:clamp(7px,2.2vw,10px);color:#c3c8cf;min-height:12px}
+.boot-note{position:absolute;bottom:5px;left:6px;right:6px;font-size:clamp(5px,1.6vw,7px);color:#6c737d;letter-spacing:.04em}
+.boot.boot-neutral.boot-error .boot-bar{display:none}
+.boot.boot-neutral.boot-error .caption{color:#ffb38a;padding:0 6%}
+
+/* Options panel in the Graphite Signal palette */
+.pp{background:linear-gradient(#1a1d22f6,#0f1114f8);color:#e6e8ec}
+.pp-head{border-bottom-color:#3a404a}.pp-head b{color:#ff7a1a}.pp-head span{color:#8a919c}
+.pp-sec{color:#2ec4b6}
+.pp-item{border-color:#343a43;background:#20242a}
+.pp-item small{color:#8a919c}.pp-item i{color:#8a919c}.pp-item i.on{color:#2ec4b6}
+.pp-item.cur{border-color:#ffc145;color:#ffe2a0}
+.pp-item[data-sel=true]{border-color:#ff7a1a;background:#2c2620;box-shadow:inset 3px 0 0 #ff7a1a}
+.pp-item.cell[data-sel=true],.pp-item.wide[data-sel=true]{box-shadow:inset 0 -3px 0 #ff7a1a}
+.pp-foot span{color:#2ec4b6}
+#ppBack{border-color:#ff7a1a;background:#2a1d12;color:#ffe6d0}

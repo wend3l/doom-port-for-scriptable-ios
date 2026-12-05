@@ -1,0 +1,16 @@
+# Game data: never commit IWADs or PWADs (commercial WADs are copyrighted).
+*.wad
+*.WAD
+*.Wad
+# Build outputs: the public build is a release asset; personal builds may
+# contain a commercial WAD and must never be committed or shared.
+release/
+personal/
+*.page.html
+downloads/
+node_modules/
+.DS_Store
+
+# Python bytecode
+__pycache__/
+*.py[cod]
